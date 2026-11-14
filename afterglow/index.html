@@ -191,7 +191,7 @@
     <header class="header-section">
       <h1 class="main-title">PlayStation Pulse AfterGlow Host</h1>
       <p class="subtitle">Offline Slopkit + AfterGlow Auto GoldHEN</p>
-      <p class="version-info">PS4 FW 13.52 / 14.00 GoldHEN v2.4b18.13</p>
+      <p class="version-info">PS4 FW 12.00 - 14.02 GoldHEN v2.4b18.14</p>
       <p id="UA">Running on:</p>
     </header>
     <section class="status-container">
@@ -217,7 +217,7 @@
     var params = new URLSearchParams(location.search);
 
     // Firmwares with measured kernel table — KEEP IN SYNC with ps4_offsets.js
-    var SUPPORTED = { 1352: 1, 1400: 1 };
+    var SUPPORTED = { 1200: 1, 1202:1, 1250:1, 1252:1, 1300:1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1 };
 
     var key = null, fwnum = null;
     var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);

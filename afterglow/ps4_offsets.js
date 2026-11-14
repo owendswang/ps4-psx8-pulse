@@ -295,7 +295,7 @@ export const PS4 = {
     k_sysent_661: 0x110a760,
     k_jmp_rsi: 0x47b31,
 
-    payload: "payload.bin",
+    payload: "../payloads/goldhen.bin",
     k_oid_kern_file: 0x1a2f8a0,
     k_oid_maxfilesperproc: 0x1a2f950,
     k_oid_maxprocperuid: 0x1a3ba88,
@@ -400,7 +400,7 @@ PS4["13.50"] = {
   fw_status:
     "state=663-JB-PROVEN-on-hw webkit=13.00-module libkernel=13.50-stubs " +
     "kernel_rvas=MEASURED-from-kernel_1350.elf (kderive 16/16, adversarial 16/16 GO) " +
-    "kpatch=1350.bin-BUILT-10/10-neg-controls-pass-UNTESTED-on-hw payload=payload2.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1350.bin-BUILT-10/10-neg-controls-pass-UNTESTED-on-hw payload=goldhen.bin bug=663",
 
   wk_expm1_builtin: 0x2586880,
   wk_JSFunction_m_function: 0x28,
@@ -491,7 +491,7 @@ PS4["13.50"] = {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1350.bin", // BUILT (anchored in kernel_1350.elf); kpatch.js 10/10, both neg controls refuse; UNTESTED on hw
-  payload: "payload2.bin", // PS4-HEN, works through 13.52
+  payload: "../payloads/goldhen.bin", // PS4-HEN, works through 13.52
 };
 
 PS4["13.52"] = Object.assign({}, PS4["13.50"], {
@@ -523,7 +523,7 @@ PS4["13.52"] = Object.assign({}, PS4["13.50"], {
     "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) " +
     "kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, " +
     "kderive 16/16 recipes) kpatch=1352.bin-24-sites-verified-OFFLINE-ONLY " +
-    "payload=payload2.bin-PS4HEN-native-1352 (patched-GoldHEN KP'd 2/2) " +
+    "payload=goldhen.bin" +
     "bug=663",
 });
 
@@ -547,11 +547,11 @@ PS4["13.02"] = Object.assign({}, PS4["13.00"], {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1302.bin", // ported from 1300.c, 18 sites +0x10; HW-PROVEN on 13.02 (KEXEC rc=0, pass=51)
-  payload: "payload2.bin", // PS4-HEN, works through 13.52; replaces the non-shipped 13.00 placeholder
+  payload: "../payloads/goldhen.bin",
   fw_status:
     "state=663-JB+KPATCH-PROVEN-on-hw-pass=51 shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=MEASURED-from-kernel_1302.elf (16/16 GO) same-kernel-as=13.04 " +
-    "kpatch=1302.bin-HW-PROVEN-KEXEC-rc0 payload=payload2.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1302.bin-HW-PROVEN-KEXEC-rc0 payload=goldhen.bin bug=663",
 });
 
 PS4["13.04"] = Object.assign({}, PS4["13.00"], {
@@ -574,11 +574,11 @@ PS4["13.04"] = Object.assign({}, PS4["13.00"], {
   k_prison0: 0x1a5c0c0,
   k_rootvnode: 0x2136e90,
   kpatch: "1302.bin", // SAME kernel as 13.02 -> reuses the one blob (HW-PROVEN on 13.02)
-  payload: "payload2.bin", // PS4-HEN, works through 13.52
+  payload: "../payloads/goldhen.bin",
   fw_status:
     "state=663-JB+KPATCH-via-13.02(pass=51) shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=SAME-KERNEL-AS-13.02 (measured from kernel_1302.elf, 16/16 GO) " +
-    "kpatch=1302.bin-shared-HW-PROVEN payload=payload2.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1302.bin-shared-HW-PROVEN payload=goldhen.bin bug=663",
 });
 
 PS4["12.02"] = Object.assign({}, PS4["12.00"], {
@@ -635,6 +635,24 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
 
   k_prison0: undefined,
   k_rootvnode: undefined,
+});
+
+/* 14.02 inherits the userland offsets from 14.00.
+ *
+ * Between 13.52 and 14.00, 21 of 22 wk_ fields were already bit-identical --
+ * 14.00 runs WebKit from 13.52 verbatim. That 14.02 does the same is assumed,
+ * not measured. The assumption is not dangerous: jb.js compares each of the
+ * 15 WebKit gadgets byte for byte before it uses one, and stops with
+ * GADGET-BAD <name> rather than running on a wrong address. afterglow checks
+ * all 14 libc gadgets and the HOST room the same way.
+ *
+ * The kernel addresses are derived, not inherited -- they live in afterglow.js
+ * and they are the only ones written without a check.
+ */
+PS4["14.02"] = Object.assign({}, PS4["14.00"], {
+  fw_status:
+    "state=14.02 webkit=inherited-from-14.00 (unmeasured, checked at runtime) " +
+    "kernel=afterglow (apm-UAF, own kernel stage) payload=hen.bin|goldhen.bin",
 });
 
 export function offsetsFor(uaString) {

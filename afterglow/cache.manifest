@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# VERSION 1.1
+# VERSION 2.0
 
 index.html
 jb.html?log=1&afterglow=run&mode=goldhen
@@ -9,8 +9,17 @@ mem.js
 int64.js
 ps4_offsets.js
 afterglow.js
-patchset-1400.bin
+patchset-1200.bin
+patchset-1202.bin
+patchset-1250.bin
+patchset-1252.bin
+patchset-1300.bin
+patchset-1302.bin
+patchset-1304.bin
+patchset-1350.bin
 patchset-1352.bin
+patchset-1400.bin
+patchset-1402.bin
 ../payloads/goldhen.bin
 
 NETWORK:
