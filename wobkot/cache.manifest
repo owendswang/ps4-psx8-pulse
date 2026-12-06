@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# VERSION 2.0
+
+index.html
+src/main.js
+src/misc.js
+src/userland.js
+src/kernel.js
+src/ps4/impl.js 
+src/ps4/afterglow.js
+../payloads/goldhen.bin
+
+NETWORK:
+*
