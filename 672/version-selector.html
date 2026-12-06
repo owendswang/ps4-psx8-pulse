@@ -167,7 +167,148 @@
         }
 
         .version-card.latest {
+            background-color: #0b110e;
+            background-image: linear-gradient(90deg, rgba(162, 148, 255, 0.11), rgba(125, 211, 252, 0.08), rgba(115, 245, 166, 0.08), rgba(223, 189, 115, 0.08), rgba(162, 148, 255, 0.11));
+            background-size: 200% 100%;
+            border-color: #a294ff;
+            border-left-width: 2px;
+            -webkit-animation: pulsePrismGlow 5s linear infinite, pulsePrismBg 8s linear infinite;
+            animation: pulsePrismGlow 5s linear infinite, pulsePrismBg 8s linear infinite;
+        }
+
+        @-webkit-keyframes pulsePrismGlow {
+            0% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+            25% {
+                border-color: #7dd3fc;
+                box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.75), 0 0 18px rgba(125, 211, 252, 0.24);
+            }
+            50% {
+                border-color: #73f5a6;
+                box-shadow: 0 0 0 1px rgba(115, 245, 166, 0.75), 0 0 18px rgba(115, 245, 166, 0.24);
+            }
+            75% {
+                border-color: #dfbd73;
+                box-shadow: 0 0 0 1px rgba(223, 189, 115, 0.75), 0 0 18px rgba(223, 189, 115, 0.24);
+            }
+            100% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+        }
+
+        @keyframes pulsePrismGlow {
+            0% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+            25% {
+                border-color: #7dd3fc;
+                box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.75), 0 0 18px rgba(125, 211, 252, 0.24);
+            }
+            50% {
+                border-color: #73f5a6;
+                box-shadow: 0 0 0 1px rgba(115, 245, 166, 0.75), 0 0 18px rgba(115, 245, 166, 0.24);
+            }
+            75% {
+                border-color: #dfbd73;
+                box-shadow: 0 0 0 1px rgba(223, 189, 115, 0.75), 0 0 18px rgba(223, 189, 115, 0.24);
+            }
+            100% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+        }
+
+        @-webkit-keyframes pulsePrismBg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes pulsePrismBg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @-webkit-keyframes pulseBadgeGlow {
+            0% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+            25% { box-shadow: 0 0 10px rgba(125, 211, 252, 0.55); }
+            50% { box-shadow: 0 0 10px rgba(115, 245, 166, 0.55); }
+            75% { box-shadow: 0 0 10px rgba(223, 189, 115, 0.55); }
+            100% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+        }
+
+        @keyframes pulseBadgeGlow {
+            0% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+            25% { box-shadow: 0 0 10px rgba(125, 211, 252, 0.55); }
+            50% { box-shadow: 0 0 10px rgba(115, 245, 166, 0.55); }
+            75% { box-shadow: 0 0 10px rgba(223, 189, 115, 0.55); }
+            100% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+        }
+
+        @-webkit-keyframes pulsePrismText {
+            0% { color: #a294ff; }
+            25% { color: #7dd3fc; }
+            50% { color: #73f5a6; }
+            75% { color: #dfbd73; }
+            100% { color: #a294ff; }
+        }
+
+        @keyframes pulsePrismText {
+            0% { color: #a294ff; }
+            25% { color: #7dd3fc; }
+            50% { color: #73f5a6; }
+            75% { color: #dfbd73; }
+            100% { color: #a294ff; }
+        }
+
+        .version-card.latest:hover,
+        .version-card.latest:focus {
+            -webkit-animation: none;
+            animation: none;
+            background-color: #0d1510;
+            background-image: none;
+            border-color: #a294ff;
             border-left-color: #a294ff;
+            box-shadow: 0 0 0 1px #a294ff, 0 0 24px rgba(134, 245, 175, 0.08);
+        }
+
+        .version-card.latest .card-index,
+        .version-card.latest .version-badge.latest,
+        .version-card.latest .version-number {
+            -webkit-animation: pulsePrismText 5s linear infinite;
+            animation: pulsePrismText 5s linear infinite;
+        }
+
+        .version-card.latest:hover .card-index,
+        .version-card.latest:focus .card-index,
+        .version-card.latest:hover .version-badge.latest,
+        .version-card.latest:focus .version-badge.latest,
+        .version-card.latest:hover .version-number,
+        .version-card.latest:focus .version-number {
+            -webkit-animation: none;
+            animation: none;
+            color: #a294ff;
+        }
+
+        .rec-badge {
+            background-color: #a294ff;
+            background-image: linear-gradient(90deg, #a294ff, #7dd3fc, #73f5a6, #dfbd73, #f0abfc, #a294ff);
+            background-size: 200% 100%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #050706;
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            line-height: 1;
+            margin-left: 8px;
+            padding: 3px 6px;
+            vertical-align: middle;
+            -webkit-animation: pulsePrismBg 4s linear infinite, pulseBadgeGlow 5s linear infinite;
+            animation: pulsePrismBg 4s linear infinite, pulseBadgeGlow 5s linear infinite;
         }
 
         .card-index {
@@ -297,7 +438,7 @@
                 <a class="version-card latest" href="cache.html">
                     <span class="card-index">01</span>
                     <div>
-                        <div class="version-badge latest">Latest</div>
+                        <div class="version-badge latest">Latest<span class="rec-badge">NEW</span></div>
                         <div class="version-title">GoldHEN <span class="version-number">v2.4b18.14</span></div>
                         <div class="version-description">Latest release with improved stability, new features, and better compatibility. Recommended for most users.</div>
                     </div>

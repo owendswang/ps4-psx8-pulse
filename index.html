@@ -27,20 +27,27 @@
                 linear-gradient(90deg, rgba(115, 245, 166, 0.03) 1px, transparent 1px);
             background-size: 32px 32px;
             color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
             font: 16px/1.45 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            min-height: 100vh;
             overflow-x: hidden;
         }
 
         .container {
+            display: flex;
+            flex: 1 0 auto;
+            flex-direction: column;
+            justify-content: center;
             margin: 0 auto;
             max-width: 1120px;
-            padding: 24px 0 18px;
+            padding: 24px 0 20px;
             position: relative;
-            width: calc(100% - 80px);
+            width: calc(100% - 64px);
         }
 
         .header-section {
-            background: #080c0a;
+            background: rgba(8, 12, 10, 0.92);
             border: 1px solid #454545;
             margin-bottom: 12px;
             padding: 18px 28px 20px;
@@ -96,7 +103,7 @@
         }
 
         .version-selection {
-            background: #080c0a;
+            background: rgba(8, 12, 10, 0.82);
             border: 1px solid #454545;
             padding: 16px 20px;
             width: 100%;
@@ -134,6 +141,7 @@
             -webkit-align-items: center;
             align-items: center;
             background: #080c0a;
+            border: 1px solid #454545;
             border-left: 2px solid #6f63a8;
             color: #f5f5f5;
             display: flex;
@@ -142,28 +150,32 @@
             min-width: 0;
             padding: 12px 14px;
             text-decoration: none;
+            transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
         }
 
         .fw-1-option {
-            flex: 0 1 calc(100% - 8px);
+            border-left-color: #a294ff;
+            flex: 0 0 calc(100% - 8px);
         }
 
         .fw-2-option {
-            flex: 0 1 calc(50% - 8px);
+            flex: 0 0 calc(50% - 8px);
         }
 
         .fw-3-option {
-            flex: 0 1 calc(33% - 8px);
+            flex: 0 0 calc(33.333% - 8px);
         }
 
         .fw-4-option {
-            flex: 0 1 calc(25% - 8px);
+            flex: 0 0 calc(25% - 8px);
         }
 
         .fw-option:hover,
         .fw-option:focus {
             background: #0d1510;
+            border-color: #a294ff;
             border-left-color: #a294ff;
+            box-shadow: 0 0 0 1px #a294ff, 0 0 24px rgba(134, 245, 175, 0.08);
             outline: none;
         }
 
@@ -177,6 +189,7 @@
             color: #f5f5f5;
             font-size: 16px;
             margin-bottom: 3px;
+            transition: color 160ms ease;
         }
 
         .fw-option-desc {
@@ -191,7 +204,157 @@
             flex: 0 0 auto;
             font-size: 11px;
             padding: 6px 8px;
+            transition: background-color 160ms ease, border-color 160ms ease;
             white-space: nowrap;
+        }
+
+        .fw-option:hover .fw-option-version,
+        .fw-option:focus .fw-option-version {
+            background: rgba(162, 148, 255, 0.08);
+            border-color: #a294ff;
+        }
+
+        @-webkit-keyframes pulsePrismGlow {
+            0% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+            25% {
+                border-color: #7dd3fc;
+                box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.75), 0 0 18px rgba(125, 211, 252, 0.24);
+            }
+            50% {
+                border-color: #73f5a6;
+                box-shadow: 0 0 0 1px rgba(115, 245, 166, 0.75), 0 0 18px rgba(115, 245, 166, 0.24);
+            }
+            75% {
+                border-color: #dfbd73;
+                box-shadow: 0 0 0 1px rgba(223, 189, 115, 0.75), 0 0 18px rgba(223, 189, 115, 0.24);
+            }
+            100% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+        }
+
+        @keyframes pulsePrismGlow {
+            0% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+            25% {
+                border-color: #7dd3fc;
+                box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.75), 0 0 18px rgba(125, 211, 252, 0.24);
+            }
+            50% {
+                border-color: #73f5a6;
+                box-shadow: 0 0 0 1px rgba(115, 245, 166, 0.75), 0 0 18px rgba(115, 245, 166, 0.24);
+            }
+            75% {
+                border-color: #dfbd73;
+                box-shadow: 0 0 0 1px rgba(223, 189, 115, 0.75), 0 0 18px rgba(223, 189, 115, 0.24);
+            }
+            100% {
+                border-color: #a294ff;
+                box-shadow: 0 0 0 1px rgba(162, 148, 255, 0.75), 0 0 18px rgba(162, 148, 255, 0.24);
+            }
+        }
+
+        @-webkit-keyframes pulsePrismBg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes pulsePrismBg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @-webkit-keyframes pulseBadgeGlow {
+            0% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+            25% { box-shadow: 0 0 10px rgba(125, 211, 252, 0.55); }
+            50% { box-shadow: 0 0 10px rgba(115, 245, 166, 0.55); }
+            75% { box-shadow: 0 0 10px rgba(223, 189, 115, 0.55); }
+            100% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+        }
+
+        @keyframes pulseBadgeGlow {
+            0% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+            25% { box-shadow: 0 0 10px rgba(125, 211, 252, 0.55); }
+            50% { box-shadow: 0 0 10px rgba(115, 245, 166, 0.55); }
+            75% { box-shadow: 0 0 10px rgba(223, 189, 115, 0.55); }
+            100% { box-shadow: 0 0 10px rgba(162, 148, 255, 0.55); }
+        }
+
+        @-webkit-keyframes pulsePrismTag {
+            0% { color: #a294ff; border-color: #a294ff; }
+            25% { color: #7dd3fc; border-color: #7dd3fc; }
+            50% { color: #73f5a6; border-color: #73f5a6; }
+            75% { color: #dfbd73; border-color: #dfbd73; }
+            100% { color: #a294ff; border-color: #a294ff; }
+        }
+
+        @keyframes pulsePrismTag {
+            0% { color: #a294ff; border-color: #a294ff; }
+            25% { color: #7dd3fc; border-color: #7dd3fc; }
+            50% { color: #73f5a6; border-color: #73f5a6; }
+            75% { color: #dfbd73; border-color: #dfbd73; }
+            100% { color: #a294ff; border-color: #a294ff; }
+        }
+
+        .fw-option.recommended {
+            background-color: #0b110e;
+            background-image: linear-gradient(90deg, rgba(162, 148, 255, 0.11), rgba(125, 211, 252, 0.08), rgba(115, 245, 166, 0.08), rgba(223, 189, 115, 0.08), rgba(162, 148, 255, 0.11));
+            background-size: 200% 100%;
+            border-color: #a294ff;
+            border-left-width: 2px;
+            -webkit-animation: pulsePrismGlow 5s linear infinite, pulsePrismBg 8s linear infinite;
+            animation: pulsePrismGlow 5s linear infinite, pulsePrismBg 8s linear infinite;
+        }
+
+        .fw-option.recommended .fw-option-version {
+            background: rgba(162, 148, 255, 0.08);
+            border-color: #a294ff;
+            -webkit-animation: pulsePrismTag 5s linear infinite;
+            animation: pulsePrismTag 5s linear infinite;
+        }
+
+        .fw-option.recommended:hover,
+        .fw-option.recommended:focus {
+            -webkit-animation: none;
+            animation: none;
+            background-color: #0d1510;
+            background-image: none;
+            border-color: #a294ff;
+            border-left-color: #a294ff;
+            box-shadow: 0 0 0 1px #a294ff, 0 0 24px rgba(134, 245, 175, 0.08);
+        }
+
+        .fw-option.recommended:hover .fw-option-version,
+        .fw-option.recommended:focus .fw-option-version {
+            -webkit-animation: none;
+            animation: none;
+            background: rgba(162, 148, 255, 0.08);
+            border-color: #a294ff;
+            color: #a294ff;
+        }
+
+        .rec-badge {
+            background-color: #a294ff;
+            background-image: linear-gradient(90deg, #a294ff, #7dd3fc, #73f5a6, #dfbd73, #f0abfc, #a294ff);
+            background-size: 200% 100%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #050706;
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            line-height: 1;
+            margin-left: 8px;
+            padding: 3px 6px;
+            vertical-align: middle;
+            -webkit-animation: pulsePrismBg 4s linear infinite, pulseBadgeGlow 5s linear infinite;
+            animation: pulsePrismBg 4s linear infinite, pulseBadgeGlow 5s linear infinite;
         }
 
         .nodeplay-banner {
@@ -205,14 +368,8 @@
             min-height: 70px;
             padding: 14px 20px;
             text-decoration: none;
+            transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
             width: 100%;
-        }
-
-        .nodeplay-banner:hover,
-        .nodeplay-banner:focus {
-            background: #0d1510;
-            border-color: #a294ff;
-            outline: none;
         }
 
         .nodeplay-banner::before,
@@ -250,12 +407,13 @@
         .credits {
             border-top: 1px solid #454545;
             color: #b5b5b5;
+            flex: 0 0 auto;
             font-size: 12px;
             margin: 0 auto;
             max-width: 1120px;
             padding: 8px 20px 10px;
             text-align: center;
-            width: calc(100% - 80px);
+            width: calc(100% - 64px);
         }
 
         .credits-line {
@@ -294,15 +452,15 @@
         <div class="version-selection">
             <div class="section-title">Choose Your Firmware Version</div>
             <div class="fw-selector-list">
-                <a class="fw-option fw-2-option" href="wobkot/cache.html">
+                <a class="fw-option fw-1-option" href="wobkot/cache.html" data-fw-min="900" data-fw-max="1402">
                     <div class="fw-option-info">
-                        <div class="fw-option-title">FW 9.00 - 14.02</div>
+                        <div class="fw-option-title">FW 9.00 - 14.02<span class="rec-badge">NEW</span></div>
                         <div class="fw-option-desc">Wobkot chained with AfterGlow</div>
                     </div>
                     <div class="fw-option-version">Offline Wobkot</div>
                 </a>
 
-                <a class="fw-option fw-2-option" href="afterglow/cache.html">
+                <a class="fw-option fw-2-option" href="afterglow/cache.html" data-fw-min="1200" data-fw-max="1402">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 12.00 - 14.02</div>
                         <div class="fw-option-desc">Slopkit chained with AfterGlow</div>
@@ -310,7 +468,7 @@
                     <div class="fw-option-version">Offline Slopkit</div>
                 </a>
 
-                <a class="fw-option fw-2-option" href="relapse/cache.html">
+                <a class="fw-option fw-2-option" href="relapse/cache.html" data-fw-min="1302" data-fw-max="1352">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 13.02 – 13.52</div>
                         <div class="fw-option-desc">Slopkit chained with Relapse</div>
@@ -318,7 +476,7 @@
                     <div class="fw-option-version">Offline Slopkit</div>
                 </a>
 
-                <a class="fw-option fw-2-option" href="slopkit/cache.html">
+                <a class="fw-option fw-2-option" href="slopkit/cache.html" data-fw-min="1150" data-fw-max="1300">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 11.50 – 13.00</div>
                         <div class="fw-option-desc">Slopkit chained with Lapse and Poops</div>
@@ -326,7 +484,7 @@
                     <div class="fw-option-version">Offline Slopkit</div>
                 </a>
 
-                <a class="fw-option fw-2-option" href="css/version-selector.html">
+                <a class="fw-option fw-2-option" href="css/version-selector.html" data-fw-min="600" data-fw-max="1102">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 6.00 – 11.02</div>
                         <div class="fw-option-desc">CSSFontFace UAF exploit with Lapse and Poops</div>
@@ -334,7 +492,7 @@
                     <div class="fw-option-version">Offline CSSFontFace</div>
                 </a>
 
-                <a class="fw-option fw-2-option" href="900/version-selector.html">
+                <a class="fw-option fw-2-option" href="900/version-selector.html" data-fw-min="900" data-fw-max="960">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 9.00 – 9.60</div>
                         <div class="fw-option-desc">PSFree chained with Lapse for FW 9.xx</div>
@@ -342,7 +500,7 @@
                     <div class="fw-option-version">Offline PSFree</div>
                 </a>
 
-                <a class="fw-option fw-3-option" href="700/version-selector.html">
+                <a class="fw-option fw-2-option" href="700/version-selector.html" data-fw-min="700" data-fw-max="852">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 7.00 – 8.52</div>
                         <div class="fw-option-desc">PSFree chained with Lapse for FW 7.xx and 8.xx</div>
@@ -350,7 +508,7 @@
                     <div class="fw-option-version">Offline PSFree</div>
                 </a>
 
-                <a class="fw-option fw-3-option" href="672/version-selector.html">
+                <a class="fw-option fw-2-option" href="672/version-selector.html" data-fw-min="672" data-fw-max="672">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 6.72</div>
                         <div class="fw-option-desc">PSFree & IPV6 UAF</div>
@@ -358,7 +516,7 @@
                     <div class="fw-option-version">Offline PSFree</div>
                 </a>
 
-                <a class="fw-option fw-3-option" href="505/version-selector.html">
+                <a class="fw-option fw-2-option" href="505/version-selector.html" data-fw-min="505" data-fw-max="505">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 5.05</div>
                         <div class="fw-option-desc">Specter & BPF Double Free</div>
@@ -369,13 +527,13 @@
         </div>
 
         <!-- NodePlay Banner -->
-        <a href="https://nodeplay.net/" target="_blank" class="nodeplay-banner">
+        <div class="nodeplay-banner">
             <div class="glow-orb orb-1"></div>
             <div class="glow-orb orb-2"></div>
             <div class="banner-title">Premium Game Servers</div>
             <div class="banner-brand">NodePlay</div>
             <div class="banner-slogan">Powered to Perfection. Played to Win.</div>
-        </a>
+        </div>
     </div>
 
     <div class="credits">
@@ -392,6 +550,25 @@
         </div>
     </div>
 
+    <script>
+        (function () {
+            var ua = navigator.userAgent || "";
+            var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+            if (!m) return;
+            var fw = parseInt(m[1], 10) * 100 + parseInt(m[2], 10);
+            var options = document.querySelectorAll(".fw-option[data-fw-min][data-fw-max]");
+            for (var i = 0; i < options.length; i++) {
+                var minFw = parseInt(options[i].getAttribute("data-fw-min"), 10);
+                var maxFw = parseInt(options[i].getAttribute("data-fw-max"), 10);
+                if (fw >= minFw && fw <= maxFw) {
+                    if (options[i].className.indexOf("recommended") === -1) {
+                        options[i].className += " recommended";
+                    }
+                    break;
+                }
+            }
+        })();
+    </script>
 </body>
 
 </html>
