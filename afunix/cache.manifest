@@ -1,0 +1,17 @@
+CACHE MANIFEST
+# VERSION 1.0
+
+CACHE:
+index.html
+core.js?v=10
+mem.js
+int64.js
+ps4_offsets.js?v=fw1404_01
+rpc_worker.js?v=fw1400_01
+chain_afunix.js?v=fw1404-jb2
+stages/01_fire_bh.js
+stages/02_hen_def.js
+../payloads/goldhen.bin
+
+NETWORK:
+*

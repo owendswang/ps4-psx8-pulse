@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation Pulse AFUNIX Host</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background: #050706;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        background-color: #050706;
+        background-image: linear-gradient(rgba(115, 245, 166, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(115, 245, 166, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+        color: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        font: 16px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      #state,
+      #out {
+        display: none !important;
+      }
+
+      .container {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0 auto;
+        padding: 24px 0 20px;
+        width: calc(100% - 64px);
+        max-width: 1120px;
+      }
+
+      .header-section,
+      .control-container,
+      .status-container {
+        background: rgba(8, 12, 10, 0.92);
+        border: 1px solid #454545;
+      }
+
+      .header-section {
+        margin-bottom: 12px;
+        padding: 20px 28px 22px;
+        position: relative;
+      }
+
+      .header-section::before {
+        color: #a294ff;
+        content: "●  PS4 / AFUNIX HOST";
+        display: block;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        margin-bottom: 16px;
+      }
+
+      .header-section::after {
+        color: #828282;
+        content: "SYS / READY   //   AUTO JAILBREAK";
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        position: absolute;
+        right: 28px;
+        top: 21px;
+      }
+
+      .main-title {
+        color: #f5f5f5;
+        font-size: 46px;
+        font-weight: 400;
+        letter-spacing: -0.06em;
+        line-height: 1.05;
+        word-wrap: break-word;
+      }
+
+      .main-title::before {
+        color: #a294ff;
+        content: "> ";
+      }
+
+      .subtitle {
+        color: #a294ff;
+        font-size: 16px;
+        margin-top: 12px;
+      }
+
+      .version-info {
+        color: #b5b5b5;
+        font-size: 14px;
+        margin-top: 7px;
+      }
+
+      #UA {
+        color: #828282;
+        display: block;
+        font-size: 12px;
+        margin-top: 7px;
+        word-wrap: break-word;
+      }
+
+      .control-container {
+        margin-bottom: 12px;
+        padding: 16px 20px;
+      }
+
+      .section-label {
+        border-bottom: 1px solid #454545;
+        color: #b5b5b5;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        margin-bottom: 14px;
+        padding-bottom: 9px;
+        text-transform: uppercase;
+      }
+
+      .jb-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      #stage-badge {
+        min-width: 140px;
+        padding: 12px 20px;
+        border: 1px solid #6f63a8;
+        background: #0d120f;
+        color: #a294ff;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-align: center;
+      }
+
+      #stage-badge.done {
+        color: #7fd0a0;
+        border-color: #4f946b;
+      }
+
+      #stage-badge.bad {
+        color: #d08a7f;
+        border-color: #8f4f46;
+      }
+
+      .progress-box {
+        flex: 1 1 280px;
+      }
+
+      #rail {
+        width: 100%;
+        height: 10px;
+        background: #080c0a;
+        border: 1px solid #454545;
+        overflow: hidden;
+      }
+
+      #fill {
+        height: 100%;
+        width: 0;
+        background: #a294ff;
+        -webkit-transition: width .3s;
+        transition: width .3s;
+      }
+
+      #fill.done {
+        background: #7fd0a0;
+      }
+
+      #fill.bad {
+        background: #d08a7f;
+      }
+
+      #gostat {
+        margin-top: 8px;
+        min-height: 20px;
+        color: #b5b5b5;
+        font-size: 13px;
+      }
+
+      #gostat.ok {
+        color: #7fd0a0;
+      }
+
+      #gostat.bad {
+        color: #d08a7f;
+      }
+
+      .status-container {
+        color: #b5b5b5;
+        padding: 14px 18px;
+      }
+
+      #console {
+        background: #080c0a;
+        border: 1px solid #6f63a8;
+        color: #f5f5f5;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1.45;
+        height: 148px;
+        overflow: auto;
+        padding: 10px 14px;
+        white-space: pre-wrap;
+      }
+
+      .credits {
+        border-top: 1px solid #454545;
+        color: #b5b5b5;
+        flex: 0 0 auto;
+        font-size: 13px;
+        margin: 0 auto;
+        padding: 8px 20px 10px;
+        text-align: center;
+        width: calc(100% - 64px);
+        max-width: 1120px;
+      }
+
+      .credits a {
+        color: #f5f5f5;
+        text-decoration: none;
+      }
+
+      .credits a:hover,
+      .credits a:focus {
+        color: #a294ff;
+      }
+
+      .credits-line {
+        display: inline;
+      }
+
+      .credits-line + .credits-line::before {
+        color: #6f63a8;
+        content: "  //  ";
+      }
+    </style>
+    <script>
+      if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
+        window.location.replace("cache.html");
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="state"></div>
+    <div id="out"></div>
+
+    <main class="container">
+      <header class="header-section">
+        <h1 class="main-title">PlayStation Pulse AFUNIX Host</h1>
+        <p class="subtitle">Offline AFUNIX + blockpool Auto GoldHEN</p>
+        <p class="version-info">PS4 FW 14.04 GoldHEN v2.4b19</p>
+        <p id="UA">Running on: </p>
+      </header>
+
+      <section class="control-container">
+        <div class="section-label">Auto Jailbreak Progress</div>
+        <div class="jb-row">
+          <div id="stage-badge">INIT</div>
+          <div class="progress-box">
+            <div id="rail"><div id="fill"></div></div>
+            <div id="gostat">Building userland primitive...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-container">
+        <div class="section-label">Exploit Output</div>
+        <pre id="console">Initializing AFUNIX bootstrap...</pre>
+      </section>
+    </main>
+    <footer class="credits">
+      <div class="credits-line">Premium Game Servers - <a href="https://nodeplay.net/">NodePlay</a></div>
+      <div class="credits-line">Author: <a href="https://t.me/sudoBlackArch">BlackArch</a> • Telegram: <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a></div>
+      <div class="credits-line">AFUNIX: <a href="https://github.com/saudid0s/1404hen">saudid0s/1404hen</a></div>
+    </footer>
+    <script>
+      (function () {
+        if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) return;
+
+        document.getElementById("UA").textContent += navigator.userAgent;
+
+        var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+        var BARE = location.pathname;
+        function set(q) {
+          try { history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); } catch (e) {}
+        }
+        if (location.search.indexOf("slots=") < 0) set(Q);
+        window.__cleanBar = function () { set(""); };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) return;
+
+        var b = document.getElementById("stage-badge"),
+            s = document.getElementById("gostat"),
+            f = document.getElementById("fill"),
+            con = document.getElementById("console"),
+            armed = false,
+            started = false,
+            logLines = [];
+
+        var SUPPORTED = { 1404: 1 };
+        var key = null, fwnum = null;
+        var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+        if (fwMatch) {
+          var ms = parseInt(fwMatch[2], 16).toString(16);
+          if (ms.length < 2) ms = "0" + ms;
+          key = fwMatch[1] + "." + ms;
+          fwnum = parseInt(fwMatch[1], 10) * 100 + parseInt(ms, 10);
+        }
+        var forced = (location.search.indexOf("force=1") >= 0);
+        var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+        if (!supported) {
+          b.className = "bad";
+          b.textContent = "FAIL";
+          f.className = "bad";
+          s.className = "bad";
+          s.textContent = "UNSUPPORTED FIRMWARE" + (key ? " (detected " + key + ", requires 14.04)" : "");
+          con.textContent = "UNSUPPORTED FIRMWARE";
+          return;
+        }
+
+        window.__jbLog = function (tag, detail) {
+          var line = tag + (detail == null || detail === "" ? "" : "  " + detail);
+          logLines.push(line);
+          if (logLines.length > 80) logLines.splice(0, logLines.length - 80);
+          con.textContent = logLines.join("\n");
+          con.scrollTop = con.scrollHeight;
+        };
+
+        var armTimer = setTimeout(function () {
+          if (!armed) {
+            b.className = "bad";
+            b.textContent = "FAIL";
+            s.className = "bad";
+            s.textContent = "primitive did not come up - cold boot and reload";
+          }
+        }, 240000);
+
+        function runAuto() {
+          if (started || typeof window.__jbStart !== "function") return;
+          started = true;
+          b.textContent = "RUN";
+          s.className = "";
+          s.textContent = "Starting kernel & payload chain...";
+
+          window.__jbStart(function (k) {
+            var tot = k.total || 7;
+            f.style.width = Math.round((k.step || 0) / tot * 100) + "%";
+            if (k.state === "running") {
+              b.textContent = "RUN " + (k.step || 0) + "/" + tot;
+              s.textContent = k.phase || "";
+            } else if (k.state === "done" || k.state === "already") {
+              f.className = "done";
+              f.style.width = "100%";
+              b.className = "done";
+              b.textContent = "DONE";
+              s.className = "ok";
+              s.textContent = k.state === "already" ? "Already jailbroken." : "GoldHEN launched.";
+            } else if (k.state === "failed") {
+              f.className = "bad";
+              b.className = "bad";
+              b.textContent = "STOP";
+              s.className = "bad";
+              s.textContent = k.err || "stopped";
+            }
+          });
+        }
+
+        window.__jbReady = function () {
+          if (armed || started) return;
+          armed = true;
+          clearTimeout(armTimer);
+          if (window.__cleanBar) window.__cleanBar();
+          s.className = "ok";
+          s.textContent = "Primitive ready, launching...";
+          setTimeout(runAuto, 50);
+        };
+
+        var m = document.createElement("script");
+        m.type = "module";
+        m.src = "./chain_afunix.js?v=fw1404-jb2";
+        document.body.appendChild(m);
+      })();
+    </script>
+  </body>
+</html>
