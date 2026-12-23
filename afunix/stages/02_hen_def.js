@@ -5,8 +5,8 @@
   window.H4 = H;
 
   var URL4 = "../payloads/goldhen.bin";
-  var WANT_BYTES = 326584, WANT_ENTRY = 0x16ab, CH = 0x10000;
-  var WANT_SHA = "490516bbc1fae8faffd3c7b923041dba15e6838829d3339592fc71348e773142";
+  var WANT_BYTES = 326808, WANT_ENTRY = 0x16ab, CH = 0x10000;
+  var WANT_SHA = "5c7b538a208b511785b803f37e285a403fbc2995f71a67ea7cea9b0c95f417cd";
 
   function L(tag, d){
     if (typeof window.__jbLog === "function") {
