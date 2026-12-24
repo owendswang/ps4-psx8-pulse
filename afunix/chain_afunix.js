@@ -18008,7 +18008,7 @@ function makeRpc(worker) {
                 + " | UDP512 DEVICE-CONFIRMED/NORMAL-GROOM-NOT-UAF: u512Open(n) u512Spray(len,lo,hi)"
                 + " u512Hole(start,step) u512Status() u512Close()");
             const STATIC_STAGES = [
-                { label: "kernel chain + .text patches", path: "stages/01_fire_bh.js", gates: ['"JLE":true', '"bad":0,"sy_call":true'] },
+                { label: "kernel chain + .text patches", path: "stages/01_fire_bh.js", gates: ['"SAFE-TO-DIE"', '"bad":0,"sy_call":true'] },
                 { label: "safe-exit gate", code: '(function(){return JSON.stringify({safe:window.__SR_SAFE===true,verdict:(window.__SR&&window.__SR.VERDICT)||null});})()', gates: ['"verdict":"SAFE-TO-DIE"'] },
                 { label: "HEN loader", path: "stages/02_hen_def.js", gates: ['H4 ready'] },
                 { label: "payload allowlist", code: "H4.load()", gates: ['"passed":true'] },
