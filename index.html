@@ -452,7 +452,7 @@
         <div class="version-selection">
             <div class="section-title">Choose Your Firmware Version</div>
             <div class="fw-selector-list">
-                <a class="fw-option fw-2-option" href="f1reball/cache.html" data-fw-min="1405" data-fw-max="1405">
+                <a class="fw-option fw-2-option" href="fatjasun/cache.html" data-fw-min="1405" data-fw-max="1405">
                     <div class="fw-option-info">
                         <div class="fw-option-title">FW 14.05<span class="rec-badge">NEW</span></div>
                         <div class="fw-option-desc">FontFace chained with /dev/dce</div>
@@ -580,6 +580,19 @@
                     if (options[i].className.indexOf("recommended") === -1) {
                         options[i].className += " recommended";
                     }
+                    (function (el) {
+                        setTimeout(function () {
+                            try {
+                                var rect = el.getBoundingClientRect();
+                                var outerPad = 29;
+                                if (rect.bottom + outerPad > window.innerHeight) {
+                                    var pageY = window.pageYOffset || document.documentElement.scrollTop || 0;
+                                    var targetY = pageY + rect.bottom + outerPad - window.innerHeight;
+                                    window.scrollTo(0, Math.max(0, Math.round(targetY)));
+                                }
+                            } catch (e) {}
+                        }, 50);
+                    })(options[i]);
                     break;
                 }
             }
